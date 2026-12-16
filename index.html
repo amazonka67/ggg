@@ -1,0 +1,1250 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ClampFix — Презентация (17 слайдов)</title>
+<style>
+  :root {
+    --dark: #33373d;
+    --darker: #26292e;
+    --mid: #555b64;
+    --light: #eef0f3;
+    --text: #1c1e21;
+    --muted: #6c737d;
+    --accent: #f2a900;
+    --white: #ffffff;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: "Segoe UI", Arial, Helvetica, sans-serif;
+    background: #1a1c1f;
+    color: var(--text);
+    overflow: hidden;
+  }
+
+  /* Слайд 16:9 */
+  .slide {
+    width: 100vw;
+    height: 100vh;
+    background: var(--white);
+    padding: 4.2vh 4.5vw 5.5vh 4.5vw;
+    position: relative;
+    display: none;
+    flex-direction: column;
+  }
+  .slide.active { display: flex; }
+
+  /* Титульный слайд — тёмный */
+  .slide.cover {
+    background: var(--dark);
+    color: var(--white);
+    justify-content: space-between;
+  }
+
+  /* Верхний заголовок */
+  .slide-header {
+    margin-bottom: 2.2vh;
+  }
+  h1 {
+    font-size: 2.35vw;
+    font-weight: 800;
+    color: var(--text);
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+  }
+  .subtitle {
+    font-size: 1.05vw;
+    color: var(--muted);
+    margin-top: 0.6vh;
+    font-weight: 400;
+  }
+
+  /* Контент */
+  .content {
+    flex: 1;
+    display: flex;
+    gap: 2.5vw;
+    overflow: hidden;
+  }
+  .col { flex: 1; display: flex; flex-direction: column; gap: 1.6vh; }
+  .col-wide { flex: 1.6; }
+
+  /* Тёмные блоки как в примере */
+  .box-dark {
+    background: var(--dark);
+    color: var(--white);
+    padding: 1.8vh 1.4vw;
+    border-radius: 2px;
+    font-size: 1.05vw;
+    line-height: 1.35;
+  }
+  .box-mid {
+    background: var(--mid);
+    color: var(--white);
+    padding: 1.8vh 1.4vw;
+    border-radius: 2px;
+    font-size: 1.05vw;
+    line-height: 1.35;
+  }
+  .box-light {
+    background: var(--light);
+    color: var(--text);
+    padding: 1.8vh 1.4vw;
+    border-radius: 2px;
+    font-size: 1.05vw;
+    line-height: 1.4;
+  }
+
+  /* Заголовки внутри блоков */
+  .box-title {
+    font-size: 1.15vw;
+    font-weight: 700;
+    margin-bottom: 0.8vh;
+    display: block;
+  }
+
+  /* Схема цепочки */
+  .chain {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.7vw;
+    margin: 1.5vh 0;
+  }
+  .chain-node {
+    background: var(--dark);
+    color: var(--white);
+    padding: 1.6vh 1vw;
+    border-radius: 2px;
+    flex: 1;
+    text-align: center;
+    font-size: 0.95vw;
+    font-weight: 600;
+    line-height: 1.25;
+  }
+  .chain-node span {
+    display: block;
+    font-size: 0.8vw;
+    font-weight: 400;
+    opacity: 0.8;
+    margin-top: 4px;
+  }
+  .chain-arrow {
+    font-size: 1.6vw;
+    color: var(--mid);
+    font-weight: 700;
+    flex: 0 0 auto;
+  }
+
+  /* Таблицы */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.95vw;
+  }
+  th {
+    background: var(--dark);
+    color: var(--white);
+    padding: 1.1vh 0.8vw;
+    text-align: left;
+    font-weight: 600;
+    border: 2px solid var(--white);
+  }
+  td {
+    padding: 1.05vh 0.8vw;
+    border: 2px solid var(--white);
+    background: var(--light);
+    vertical-align: top;
+  }
+  tr.highlight td {
+    background: var(--dark);
+    color: var(--white);
+    font-weight: 600;
+  }
+
+  /* Крупные акценты */
+  .big-statement {
+    font-size: 1.55vw;
+    font-weight: 800;
+    color: var(--text);
+    margin-top: auto;
+    padding-top: 1.2vh;
+    border-top: 2px solid var(--dark);
+    line-height: 1.25;
+  }
+  .big-white {
+    font-size: 1.8vw;
+    font-weight: 800;
+    color: var(--white);
+    line-height: 1.2;
+  }
+
+  /* Нумерованные пункты */
+  .num-list { display: flex; flex-direction: column; gap: 1.2vh; }
+  .num-item {
+    display: flex;
+    gap: 1vw;
+    align-items: flex-start;
+    font-size: 0.98vw;
+    line-height: 1.35;
+  }
+  .num-badge {
+    font-size: 1.2vw;
+    font-weight: 800;
+    color: var(--dark);
+    min-width: 2.2vw;
+  }
+  .num-item b { display: block; margin-bottom: 2px; }
+
+  /* Футер */
+  .footer {
+    position: absolute;
+    bottom: 1.8vh;
+    left: 4.5vw;
+    right: 4.5vw;
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.75vw;
+    color: var(--muted);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+  .cover .footer { color: rgba(255,255,255,0.55); }
+
+  /* Титульный лист */
+  .cover-left {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    max-width: 55%;
+    gap: 2.5vh;
+    z-index: 2;
+  }
+  .cover-title {
+    font-size: 3.4vw;
+    font-weight: 900;
+    color: var(--white);
+    line-height: 1.05;
+  }
+  .cover-sub {
+    font-size: 1.45vw;
+    color: rgba(255,255,255,0.85);
+    line-height: 1.35;
+  }
+  .cover-meta {
+    font-size: 1.05vw;
+    color: rgba(255,255,255,0.72);
+    line-height: 1.5;
+    margin-top: 1vh;
+  }
+  .cover-team {
+    font-size: 1.35vw;
+    font-weight: 800;
+    color: var(--white);
+    margin-top: 1.5vh;
+  }
+  .cover-visual {
+    position: absolute;
+    right: 3vw;
+    top: 8vh;
+    bottom: 9vh;
+    width: 42vw;
+    background: #2b2f34;
+    border: 2px solid rgba(255,255,255,0.12);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1.5vw;
+  }
+
+  /* Медиа-заглушки */
+  .photo-placeholder {
+    flex: 1;
+    background: #e2e5ea;
+    border: 2px dashed #9aa1ab;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    font-size: 1vw;
+    color: var(--muted);
+    padding: 1.5vh;
+    font-weight: 600;
+  }
+
+  /* Схема устройства с выносками */
+  .device-wrap {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+  }
+  .callouts-grid {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 1.2vh;
+    width: 24vw;
+  }
+  .callout-item {
+    display: flex;
+    align-items: center;
+    gap: 0.8vw;
+    font-size: 0.95vw;
+    font-weight: 600;
+  }
+  .callout-num {
+    width: 2vw;
+    height: 2vw;
+    border-radius: 50%;
+    background: var(--dark);
+    color: var(--white);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.95vw;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+
+  /* Панель управления на экране */
+  .ui-bar {
+    position: fixed;
+    bottom: 10px;
+    right: 16px;
+    display: flex;
+    gap: 8px;
+    z-index: 99;
+    background: rgba(20,22,25,0.82);
+    padding: 6px 10px;
+    border-radius: 8px;
+    align-items: center;
+  }
+  .ui-bar button {
+    background: var(--accent);
+    color: #111;
+    border: none;
+    padding: 7px 13px;
+    border-radius: 5px;
+    font-weight: 700;
+    cursor: pointer;
+    font-size: 13px;
+  }
+  .ui-bar button:hover { background: #ffc233; }
+  .ui-bar .counter {
+    color: #fff;
+    font-size: 13px;
+    padding: 0 6px;
+    font-weight: 600;
+  }
+
+  /* Печать в PDF */
+  @page {
+    size: A4 landscape;
+    margin: 0;
+  }
+  @media print {
+    body { background: #fff; overflow: visible; }
+    .ui-bar { display: none !important; }
+    .slide {
+      display: flex !important;
+      width: 297mm;
+      height: 210mm;
+      page-break-after: always;
+      break-after: page;
+      padding: 11mm 13mm 14mm 13mm;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+    .slide:last-child { page-break-after: auto; }
+    h1 { font-size: 24pt; }
+    .subtitle { font-size: 11pt; }
+    .box-dark, .box-mid, .box-light, .chain-node, td, th, .num-item, .callout-item {
+      font-size: 10.5pt;
+    }
+    .big-statement { font-size: 15pt; }
+    .big-white { font-size: 18pt; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ================= СЛАЙД 1 (Титульный) ================= -->
+<section class="slide cover active">
+  <div class="cover-left">
+    <div class="cover-title">ClampFix</div>
+    <div class="cover-sub">
+      Быстрозажимной кондуктор-прижим<br>
+      для ручной сборки изделий
+    </div>
+    <div class="cover-meta">
+      Интеллектуальная олимпиада ПФО среди обучающихся школ и СПО<br>
+      Муниципальный этап направления «Решение инженерных задач»<br>
+      Сентябрь 2026 г.
+    </div>
+    <div class="cover-team">
+      Команда: [НАЗВАНИЕ КОМАНДЫ]<br>
+      <span style="font-weight:400; font-size:1.1vw; opacity:.85;">Участники: [ФИО 1], [ФИО 2]</span>
+    </div>
+  </div>
+
+  <div class="cover-visual">
+    <!-- Встроенная векторная схема устройства -->
+    <svg viewBox="0 0 520 420" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+      <!-- основание -->
+      <rect x="55" y="330" width="410" height="26" rx="3" fill="#5b616a" stroke="#d5d9df" stroke-width="2"/>
+      <!-- ложемент -->
+      <rect x="95" y="282" width="185" height="48" fill="#7a828d" stroke="#d5d9df" stroke-width="2"/>
+      <!-- упоры -->
+      <rect x="95" y="242" width="18" height="88" fill="#aab1ba" stroke="#222" stroke-width="1.5"/>
+      <rect x="262" y="258" width="18" height="72" fill="#aab1ba" stroke="#222" stroke-width="1.5"/>
+      <!-- заготовка -->
+      <rect x="113" y="250" width="149" height="30" fill="#f2a900" stroke="#222" stroke-width="2"/>
+      <text x="187" y="270" text-anchor="middle" font-size="13" font-weight="700" fill="#111">Заготовка</text>
+      <!-- стойка -->
+      <rect x="365" y="150" width="38" height="180" fill="#6b727c" stroke="#d5d9df" stroke-width="2"/>
+      <!-- кронштейн стойки -->
+      <rect x="335" y="142" width="82" height="24" fill="#565c65" stroke="#d5d9df" stroke-width="2"/>
+      <!-- рычаг -->
+      <line x1="365" y1="122" x2="150" y2="105" stroke="#e3e6ea" stroke-width="12" stroke-linecap="round"/>
+      <!-- рукоятка -->
+      <line x1="150" y1="105" x2="150" y2="70" stroke="#f2a900" stroke-width="10" stroke-linecap="round"/>
+      <!-- эксцентрик -->
+      <circle cx="365" cy="122" r="22" fill="#c8ced6" stroke="#222" stroke-width="2"/>
+      <circle cx="371" cy="126" r="5" fill="#222"/>
+      <!-- ось -->
+      <circle cx="182" cy="110" r="9" fill="#aab1ba" stroke="#222" stroke-width="1.5"/>
+      <!-- прижимная пята -->
+      <rect x="142" y="186" width="78" height="16" fill="#9aa2ad" stroke="#222" stroke-width="1.5"/>
+      <!-- резиновая накладка -->
+      <rect x="146" y="202" width="70" height="10" fill="#e06d53" stroke="#222" stroke-width="1.5"/>
+      <!-- шток/пружина -->
+      <line x1="182" y1="114" x2="182" y2="186" stroke="#c8ced6" stroke-width="6"/>
+      <path d="M170 135 L194 145 L170 155 L194 165 L170 175" fill="none" stroke="#f2a900" stroke-width="2.5"/>
+      <!-- крепёж -->
+      <circle cx="85" cy="343" r="5" fill="#222"/>
+      <circle cx="435" cy="343" r="5" fill="#222"/>
+      <!-- подписи -->
+      <text x="187" y="390" text-anchor="middle" font-size="13" fill="#c7ccd4">Схема приспособления ClampFix</text>
+    </svg>
+  </div>
+
+  <div class="footer">
+    <span>ClampFix</span>
+    <span>1</span>
+  </div>
+</section>
+
+<!-- ================= СЛАЙД 2 ================= -->
+<section class="slide">
+  <div class="slide-header">
+    <h1>Участок производства корпусных деталей</h1>
+    <div class="subtitle">Объект исследования: ручная фиксация заготовки при сборке и затяжке крепежа</div>
+  </div>
+
+  <div class="chain">
+    <div class="chain-node">01<span>Подготовка детали</span></div>
+    <div class="chain-arrow">→</div>
+    <div class="chain-node">02<span>Установка в кондуктор</span></div>
+    <div class="chain-arrow">→</div>
+    <div class="chain-node">03<span>Фиксация прижимом</span></div>
+    <div class="chain-arrow">→</div>
+    <div class="chain-node">04<span>Сборка / затяжка</span></div>
+    <div class="chain-arrow">→</div>
+    <div class="chain-node">05<span>Съём изделия</span></div>
+  </div>
+
+  <div class="content">
+    <div class="col">
+      <div class="box-light">
+        <span class="box-title">Рабочее место оператора</span>
+        Верстак, местное освещение, лотки для деталей и крепежа, сборочный инструмент, карта критериев ОТК.
+      </div>
+      <div class="box-dark">
+        <span class="box-title">Данные участка</span>
+        Предприятие: [название]<br>
+        Участок: [название]<br>
+        Сотрудников на операции: [число]
+      </div>
+    </div>
+    <div class="col col-wide">
+      <div class="photo-placeholder">
+        Фото рабочего участка<br>
+        <span style="font-weight:400; font-size:.85vw;">[вставить реальное фото предприятия]</span>
+      </div>
+    </div>
+    <div class="col col-wide">
+      <div class="photo-placeholder">
+        Фото операции сборки / фиксации<br>
+        <span style="font-weight:400; font-size:.85vw;">[вставить реальное фото операции]</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <span>ClampFix · Схема типового участка. Сведения о предприятии пока не внесены</span>
+    <span>2</span>
+  </div>
+</section>
+
+<!-- ================= СЛАЙД 3 ================= -->
+<section class="slide">
+  <div class="slide-header">
+    <h1>Ручная фиксация повторяется на каждой детали</h1>
+    <div class="subtitle">Оператор удерживает заготовку, выравнивает её и одновременно работает второй рукой</div>
+  </div>
+
+  <div class="chain">
+    <div class="chain-node">01<span>Взять заготовку</span></div>
+    <div class="chain-arrow">→</div>
+    <div class="chain-node">02<span>Выставить по разметке</span></div>
+    <div class="chain-arrow">→</div>
+    <div class="chain-node">03<span>Удерживать руками</span></div>
+    <div class="chain-arrow">→</div>
+    <div class="chain-node">04<span>Клей / затяжка</span></div>
+    <div class="chain-arrow">→</div>
+    <div class="chain-node">05<span>Снять деталь</span></div>
+  </div>
+
+  <div class="content">
+    <div class="col">
+      <div class="box-dark" style="flex:1; display:flex; flex-direction:column; justify-content:center;">
+        <span class="box-title">01 · Монотонность</span>
+        Повторяется один и тот же цикл установки, удержания и съёма на протяжении всей смены.
+      </div>
+      <div class="box-dark" style="flex:1; display:flex; flex-direction:column; justify-content:center;">
+        <span class="box-title">02 · Нагрузка на сотрудника</span>
+        Утомляются кисти, пальцы и предплечья при длительном статическом удержании и сжатии.
+      </div>
+    </div>
+    <div class="col col-wide" style="justify-content:center;">
+      <div class="box-light" style="height:100%; display:flex; flex-direction:column; justify-content:center;">
+        <span class="box-title">Последствия для производства</span>
+        • Статическая нагрузка на две руки одновременно<br>
+        • Снижение концентрации к середине смены<br>
+        • Разная степень прижима от детали к детали<br>
+        • Перекос заготовки относительно базы
+      </div>
+    </div>
+  </div>
+
+  <div class="big-statement">
+    Риск: малозаметный перекос или неравномерный прижим приводит к браку при сборке
+  </div>
+
+  <div class="footer">
+    <span>ClampFix</span>
+    <span>3</span>
+  </div>
+</section>
+
+<!-- ================= СЛАЙД 4 ================= -->
+<section class="slide">
+  <div class="slide-header">
+    <h1>Исследование операции: протокол замеров</h1>
+    <div class="subtitle">Форма для реальных наблюдений. Прочерк означает, что измерение ещё не выполнено</div>
+  </div>
+
+  <div class="content">
+    <div class="col col-wide">
+      <table>
+        <tr>
+          <th>Показатель</th>
+          <th style="width:32%;">Ед. / запись</th>
+          <th style="width:16%;">Результат</th>
+        </tr>
+        <tr><td>Повторений за смену</td><td>шт.</td><td style="text-align:center;">—</td></tr>
+        <tr><td>Длительность проверки / фиксации</td><td>с, медиана и P90</td><td style="text-align:center;">—</td></tr>
+        <tr><td>Ручных движений за цикл</td><td>шт.</td><td style="text-align:center;">—</td></tr>
+        <tr><td>Задействованных рук</td><td>1 / 2</td><td style="text-align:center;">—</td></tr>
+        <tr><td>Физическая нагрузка</td><td>поза, удержание</td><td style="text-align:center;">—</td></tr>
+        <tr><td>Возможные ошибки</td><td>тип, число случаев</td><td style="text-align:center;">—</td></tr>
+        <tr><td>Признаки утомления</td><td>наблюдение, опрос</td><td style="text-align:center;">—</td></tr>
+      </table>
+    </div>
+
+    <div class="col">
+      <div class="box-light" style="height:100%;">
+        <span class="box-title">Методика</span>
+        <b>1.</b> Согласовать запись и критерии ОТК.<br><br>
+        <b>2.</b> Снять ≥30 циклов в начале, середине и конце смены.<br><br>
+        <b>3.</b> Измерить полный цикл, посчитать движения и ошибки.<br><br>
+        <b>4.</b> Сравнить медиану и P90, опросить работника.
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <span>ClampFix · План замеров разработан командой. Численные результаты наблюдений отсутствуют</span>
+    <span>4</span>
+  </div>
+</section>
+
+<!-- ================= СЛАЙД 5 ================= -->
+<section class="slide">
+  <div class="slide-header">
+    <h1>Оптимизация на существующем рабочем месте</h1>
+    <div class="subtitle">Предлагаемая область внедрения: малые и средние производства</div>
+  </div>
+
+  <div class="content">
+    <div class="col" style="justify-content:center;">
+      <div style="font-size:2.1vw; font-weight:900; line-height:1.12; color:var(--text);">
+        Меньше ручных<br>удержаний
+      </div>
+      <div style="font-size:1.15vw; color:var(--muted); line-height:1.4; margin-top:1vh;">
+        Деталь базируется по двум жёстким упорам, прижим фиксируется одним нажатием рычага. Вторая рука оператора остаётся свободной для сборки.
+      </div>
+    </div>
+
+    <div class="col col-wide">
+      <div class="num-list">
+        <div class="num-item">
+          <div class="num-badge">01</div>
+          <div>
+            <b>Партии корпусных деталей</b>
+            Металлообработка, изготовление пластиковых корпусов и сборочные участки.
+          </div>
+        </div>
+        <div class="num-item">
+          <div class="num-badge">02</div>
+          <div>
+            <b>Доступное внедрение</b>
+            Настольный модуль без полной перестройки производственной линии.
+          </div>
+        </div>
+        <div class="num-item">
+          <div class="num-badge">03</div>
+          <div>
+            <b>Проверяемая польза</b>
+            Экономия времени и снижение ошибок оцениваются на пилотной партии.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <span>ClampFix · Проектная концепция. Параметры и результаты подлежат проверке</span>
+    <span>5</span>
+  </div>
+</section>
+
+<!-- ================= СЛАЙД 6 ================= -->
+<section class="slide">
+  <div class="slide-header">
+    <h1>Требования к устройству</h1>
+    <div class="subtitle">Проектные габариты 220 × 160 × 90 мм. Ход прижима 15 мм</div>
+  </div>
+
+  <div class="content">
+    <div class="col">
+      <div class="box-title" style="font-size:1.25vw; font-weight:800;">Функции</div>
+      <div class="box-light" style="flex:1; line-height:1.7;">
+        • Жёсткое базирование по двум упорам<br>
+        • Фиксация одним нажатием рычага<br>
+        • Самоторможение эксцентрика<br>
+        • Быстрый съём готовой детали<br>
+        • Свободная вторая рука
+      </div>
+    </div>
+
+    <div class="col">
+      <div class="box-title" style="font-size:1.25vw; font-weight:800;">Конструкция</div>
+      <div class="box-light" style="flex:1; line-height:1.7;">
+        • Устойчивое основание (плита)<br>
+        • Сменный ложемент под типоразмер<br>
+        • Качающаяся прижимная пята<br>
+        • Возвратная пружина<br>
+        • Сменная резиновая накладка
+      </div>
+    </div>
+
+    <div class="col">
+      <div class="box-title" style="font-size:1.25vw; font-weight:800;">Изготовление</div>
+      <div class="box-light" style="flex:1; line-height:1.7;">
+        • Стандартный крепёж М6–М8<br>
+        • 3D-печать втулок и кулачка<br>
+        • Модульная сборка<br>
+        • Замена узлов без разборки рамы
+      </div>
+    </div>
+  </div>
+
+  <div class="box-dark" style="margin-top:1.5vh;">
+    <b>Безопасность:</b> закрытая зона эксцентрика, скруглённые кромки, выемка для пальцев. Свободная зона обслуживания вокруг верстака. Крепление двумя винтами М8.
+  </div>
+
+  <div class="footer">
+    <span>ClampFix</span>
+    <span>6</span>
+  </div>
+</section>
+
+<!-- ================= СЛАЙД 7 ================= -->
+<section class="slide">
+  <div class="slide-header">
+    <h1>Выбор решения для небольшого участка</h1>
+    <div class="subtitle">Качественное сравнение вариантов. Стоимость и сложность зависят от номенклатуры</div>
+  </div>
+
+  <div class="content">
+    <div class="col" style="flex:1;">
+      <table>
+        <tr>
+          <th>Вариант</th>
+          <th>Внедрение, затраты</th>
+          <th>Изготовление</th>
+          <th>Фиксация заготовки</th>
+          <th>Участие оператора</th>
+          <th>Компактность</th>
+        </tr>
+        <tr>
+          <td>Ручное удержание</td>
+          <td>Низкие</td>
+          <td>Не требуется</td>
+          <td>Нестабильная</td>
+          <td>Постоянное, 2 руки</td>
+          <td>Высокая</td>
+        </tr>
+        <tr>
+          <td>Винтовая струбцина</td>
+          <td>Низкие</td>
+          <td>Простое</td>
+          <td>По площади</td>
+          <td>Постоянное, закрутка</td>
+          <td>Средняя</td>
+        </tr>
+        <tr>
+          <td>Пневмоцилиндр</td>
+          <td>Высокие</td>
+          <td>Сложное</td>
+          <td>Нужна пневмосеть</td>
+          <td>Наладка и контроль</td>
+          <td>Ниже</td>
+        </tr>
+        <tr class="highlight">
+          <td>ClampFix (эксцентрик)</td>
+          <td>Низкие, проектная оценка</td>
+          <td>Умеренное</td>
+          <td>По двум упорам</td>
+          <td>Одно нажатие</td>
+          <td>Высокая</td>
+        </tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="big-statement">
+    Выбор: совместить жёсткое базирование по двум упорам и самотормозящий рычажный прижим в настольном модуле
+  </div>
+
+  <div class="footer">
+    <span>ClampFix</span>
+    <span>7</span>
+  </div>
+</section>
+
+<!-- ================= СЛАЙД 8 ================= -->
+<section class="slide">
+  <div class="slide-header">
+    <h1>ClampFix</h1>
+    <div class="subtitle">Жёсткое базирование и быстрый рычажный прижим в едином модуле</div>
+  </div>
+
+  <div class="content" style="align-items:center;">
+    <div class="callouts-grid">
+      <div class="callout-item"><div class="callout-num">1</div>Рычаг с рукояткой</div>
+      <div class="callout-item"><div class="callout-num">2</div>Эксцентриковый кулачок</div>
+      <div class="callout-item"><div class="callout-num">3</div>Качающаяся прижимная пята</div>
+      <div class="callout-item"><div class="callout-num">4</div>Сменный ложемент с упорами</div>
+      <div class="callout-item"><div class="callout-num">5</div>Возвратная пружина</div>
+      <div class="callout-item"><div class="callout-num">6</div>Основание с крепежом М8</div>
+    </div>
+
+    <div class="device-wrap">
+      <svg viewBox="0 0 560 430" width="100%" height="92%" xmlns="http://www.w3.org/2000/svg">
+        <!-- основание -->
+        <rect x="50" y="335" width="450" height="30" rx="4" fill="#3a3e45" stroke="#111" stroke-width="2"/>
+        <!-- крепёж -->
+        <circle cx="85" cy="350" r="7" fill="#f2a900" stroke="#111" stroke-width="2"/>
+        <circle cx="465" cy="350" r="7" fill="#f2a900" stroke="#111" stroke-width="2"/>
+        <!-- ложемент -->
+        <rect x="95" y="285" width="205" height="50" fill="#7a828d" stroke="#111" stroke-width="2"/>
+        <!-- упор 1 -->
+        <rect x="95" y="235" width="20" height="100" fill="#b3bac3" stroke="#111" stroke-width="2"/>
+        <!-- упор 2 -->
+        <rect x="280" y="255" width="20" height="80" fill="#b3bac3" stroke="#111" stroke-width="2"/>
+        <!-- деталь -->
+        <rect x="115" y="248" width="165" height="37" fill="#f2a900" stroke="#111" stroke-width="2.5"/>
+        <text x="197" y="272" text-anchor="middle" font-size="15" font-weight="800" fill="#111">Заготовка</text>
+        <!-- выемка съёма -->
+        <path d="M145 335 Q197 315 250 335" fill="#fff" stroke="#111" stroke-width="2"/>
+        <!-- стойка -->
+        <rect x="390" y="150" width="44" height="185" fill="#6b727c" stroke="#111" stroke-width="2"/>
+        <!-- верхняя опора -->
+        <rect x="350" y="140" width="95" height="26" fill="#555b64" stroke="#111" stroke-width="2"/>
+        <!-- рычаг -->
+        <line x1="395" y1="118" x2="155" y2="96" stroke="#e2e6eb" stroke-width="14" stroke-linecap="round"/>
+        <!-- рукоятка -->
+        <line x1="155" y1="96" x2="155" y2="55" stroke="#f2a900" stroke-width="12" stroke-linecap="round"/>
+        <!-- эксцентрик -->
+        <circle cx="392" cy="118" r="26" fill="#cfd5dd" stroke="#111" stroke-width="2.5"/>
+        <circle cx="400" cy="124" r="6" fill="#111"/>
+        <!-- ось рычага -->
+        <circle cx="190" cy="100" r="11" fill="#b3bac3" stroke="#111" stroke-width="2"/>
+        <!-- пружина -->
+        <path d="M178 130 L202 142 L178 154 L202 166 L178 178" fill="none" stroke="#e06d53" stroke-width="3.5"/>
+        <!-- шток -->
+        <line x1="190" y1="105" x2="190" y2="185" stroke="#cfd5dd" stroke-width="7"/>
+        <!-- пята -->
+        <rect x="145" y="185" width="90" height="18" fill="#9aa2ad" stroke="#111" stroke-width="2"/>
+        <!-- резина -->
+        <rect x="150" y="203" width="80" height="12" fill="#e06d53" stroke="#111" stroke-width="2"/>
+
+        <!-- Выноски-стрелки -->
+        <g stroke="#33373d" stroke-width="2" fill="none">
+          <path d="M155 60 L90 60"/>
+          <path d="M392 90 L460 60"/>
+          <path d="M235 194 L300 165"/>
+          <path d="M320 310 L380 310"/>
+          <path d="M190 154 L95 150"/>
+          <path d="M465 350 L510 300"/>
+        </g>
+        <g font-size="15" font-weight="800" fill="#fff">
+          <circle cx="78" cy="60" r="14" fill="#33373d"/><text x="78" y="65" text-anchor="middle">1</text>
+          <circle cx="472" cy="60" r="14" fill="#33373d"/><text x="472" y="65" text-anchor="middle">2</text>
+          <circle cx="312" cy="160" r="14" fill="#33373d"/><text x="312" y="165" text-anchor="middle">3</text>
+          <circle cx="392" cy="310" r="14" fill="#33373d"/><text x="392" y="315" text-anchor="middle">4</text>
+          <circle cx="82" cy="150" r="14" fill="#33373d"/><text x="82" y="155" text-anchor="middle">5</text>
+          <circle cx="518" cy="292" r="14" fill="#33373d"/><text x="518" y="297" text-anchor="middle">6</text>
+        </g>
+      </svg>
+    </div>
+  </div>
+
+  <div class="footer">
+    <span>ClampFix · Визуализация проектного устройства. Физический образец пока не изготовлен</span>
+    <span>8</span>
+  </div>
+</section>
+
+<!-- ================= СЛАЙД 9 ================= -->
+<section class="slide">
+  <div class="slide-header">
+    <h1>Один цикл фиксации</h1>
+    <div class="subtitle">После съёма оператор сразу переходит к следующей детали</div>
+  </div>
+
+  <div class="chain">
+    <div class="chain-node">01<span>Уложить деталь в ложемент</span></div>
+    <div class="chain-arrow">→</div>
+    <div class="chain-node">02<span>Нажать рычаг</span></div>
+    <div class="chain-arrow">→</div>
+    <div class="chain-node">03<span>Эксцентрик прижимает пяту</span></div>
+    <div class="chain-arrow">→</div>
+    <div class="chain-node">04<span>Сборка / затяжка</span></div>
+    <div class="chain-arrow">→</div>
+    <div class="chain-node">05<span>Поднять рычаг</span></div>
+    <div class="chain-arrow">→</div>
+    <div class="chain-node">06<span>Снять изделие</span></div>
+  </div>
+
+  <div class="content" style="align-items:center; justify-content:center;">
+    <div class="box-mid" style="max-width:42vw;">
+      <b>При перекосе или сомнении в геометрии:</b><br>
+      оператор переводит деталь на ручную проверку или дополнительный контроль ОТК.
+    </div>
+    <div class="box-dark" style="max-width:32vw;">
+      <b>Ключевое отличие:</b><br>
+      Прижим удерживается самотормозящим эксцентриком — руки оператора полностью свободны.
+    </div>
+  </div>
+
+  <div class="big-statement">
+    Принять · Доп. контроль · Доработка*
+  </div>
+
+  <div class="footer">
+    <span>ClampFix · *Возможность доработки подтверждает технолог по карте допустимых дефектов</span>
+    <span>9</span>
+  </div>
+</section>
+
+<!-- ================= СЛАЙД 10 ================= -->
+<section class="slide">
+  <div class="slide-header">
+    <h1>Назначение и принцип работы</h1>
+    <div class="subtitle">Автономный настольный модуль без электро- и пневмопитания</div>
+  </div>
+
+  <div class="content">
+    <div class="col">
+      <div class="box-dark" style="flex:1; display:flex; flex-direction:column; justify-content:center;">
+        <span class="box-title">Назначение</span>
+        Фиксация и точное базирование плоской заготовки при ручной сборке, склейке и затяжке крепежа. Снижение статической нагрузки на обе руки оператора.
+      </div>
+    </div>
+    <div class="col col-wide">
+      <div class="box-light" style="height:100%; display:flex; flex-direction:column; justify-content:center; line-height:1.65;">
+        <span class="box-title">Принцип работы</span>
+        <b>1.</b> Оператор укладывает заготовку в ложемент до двух упоров.<br>
+        <b>2.</b> Одной рукой поворачивает рычаг вниз.<br>
+        <b>3.</b> Эксцентриковый кулачок через шток опускает качающуюся пяту.<br>
+        <b>4.</b> Резиновая накладка равномерно прижимает деталь к основанию.<br>
+        <b>5.</b> Самоторможение удерживает зажим без участия оператора.<br>
+        <b>6.</b> Вторая рука свободна для клея / пайки / закрутки винтов.<br>
+        <b>7.</b> Рычаг поднимается — пружина возвращает пяту, деталь извлекается из выемки.
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <span>ClampFix</span>
+    <span>10</span>
+  </div>
+</section>
+
+<!-- ================= СЛАЙД 11 ================= -->
+<section class="slide">
+  <div class="slide-header">
+    <h1>Состав устройства (детали и узлы)</h1>
+    <div class="subtitle">Модульная конструкция на стандартном крепеже</div>
+  </div>
+
+  <div class="content">
+    <div class="col">
+      <div class="box-dark">
+        <span class="box-title">Корпус и база</span>
+        1. Основание — плита 180×140×10 мм<br>
+        2. Ложемент с двумя перпендикулярными упорами<br>
+        3. Стойка-щёка с верхней опорой<br>
+        4. Выемка для пальцев под деталью
+      </div>
+      <div class="box-dark">
+        <span class="box-title">Привод и прижим</span>
+        5. Рычаг с рукояткой<br>
+        6. Эксцентриковый кулачок<br>
+        7. Качающаяся прижимная пята<br>
+        8. Сменная резиновая/силиконовая накладка
+      </div>
+    </div>
+
+    <div class="col">
+      <div class="box-mid">
+        <span class="box-title">Механизмы возврата и осей</span>
+        9. Возвратная пружина растяжения<br>
+        10. Оси рычага и пяты<br>
+        11. Втулки скольжения (капролон / ПВХ / подшипник 608)<br>
+        12. Шайбы и стопорные кольца
+      </div>
+      <div class="box-light">
+        <span class="box-title">Крепёж и установка</span>
+        • Винты М6 (сборка рычага)<br>
+        • Винты М8 (крепление к верстаку)<br>
+        • Гайки, шайбы, шплинты<br>
+        • Быстросъёмная струбцина (опция)
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <span>ClampFix</span>
+    <span>11</span>
+  </div>
+</section>
+
+<!-- ================= СЛАЙД 12 ================= -->
+<section class="slide">
+  <div class="slide-header">
+    <h1>Установка на рабочем месте и взаимодействие с оператором</h1>
+    <div class="subtitle">Крепление к верстаку без перестройки линии</div>
+  </div>
+
+  <div class="content">
+    <div class="col">
+      <div class="box-light" style="height:100%; line-height:1.65;">
+        <span class="box-title">Установка</span>
+        • Крепление двумя винтами М8 или струбциной к плите верстака<br>
+        • Рабочая зона вокруг модуля — не менее 400×300 мм<br>
+        • Подход к зоне обработки свободный, спереди<br>
+        • Не перекрывает проходы и доступ к аварийной кнопке
+      </div>
+    </div>
+    <div class="col">
+      <div class="box-dark" style="height:100%; line-height:1.65;">
+        <span class="box-title">Взаимодействие с оператором</span>
+        • Хват рукоятки одной рукой<br>
+        • Усилие нажатия — не более 15 Н<br>
+        • Ход рычага — 60–70°<br>
+        • Съём детали — за выемку без инструмента<br>
+        • Замена резиновой накладки — без разборки узла
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <span>ClampFix</span>
+    <span>12</span>
+  </div>
+</section>
+
+<!-- ================= СЛАЙД 13 ================= -->
+<section class="slide">
+  <div class="slide-header">
+    <h1>Схема, разрез и установка на верстаке</h1>
+    <div class="subtitle">Общий вид в разрезе по оси прижима</div>
+  </div>
+
+  <div class="content" style="align-items:center; justify-content:center;">
+    <div style="width:62%; height:95%; display:flex; align-items:center; justify-content:center;">
+      <svg viewBox="0 0 540 360" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+        <!-- Верстак -->
+        <rect x="20" y="300" width="500" height="32" fill="#c9ced6" stroke="#222" stroke-width="2"/>
+        <text x="270" y="322" text-anchor="middle" font-size="13" font-weight="700" fill="#222">Плита верстака</text>
+
+        <!-- Основание приспособления -->
+        <rect x="70" y="274" width="400" height="26" rx="2" fill="#4a4f57" stroke="#111" stroke-width="2"/>
+        <!-- Винты М8 -->
+        <rect x="105" y="274" width="10" height="58" fill="#f2a900" stroke="#111"/>
+        <rect x="425" y="274" width="10" height="58" fill="#f2a900" stroke="#111"/>
+
+        <!-- Ложемент -->
+        <rect x="105" y="232" width="170" height="42" fill="#8a919c" stroke="#111" stroke-width="2"/>
+        <!-- Упоры -->
+        <rect x="105" y="188" width="18" height="86" fill="#b8bfc8" stroke="#111" stroke-width="2"/>
+        <rect x="257" y="205" width="18" height="69" fill="#b8bfc8" stroke="#111" stroke-width="2"/>
+        <!-- Деталь -->
+        <rect x="123" y="200" width="134" height="32" fill="#f2a900" stroke="#111" stroke-width="2"/>
+        <!-- Стойка -->
+        <rect x="350" y="120" width="34" height="154" fill="#6c737d" stroke="#111" stroke-width="2"/>
+        <!-- Рычаг + эксцентрик -->
+        <line x1="367" y1="105" x2="165" y2="88" stroke="#dfe3e8" stroke-width="10" stroke-linecap="round"/>
+        <circle cx="367" cy="105" r="20" fill="#cfd5dd" stroke="#111" stroke-width="2"/>
+        <!-- Шток и пята -->
+        <line x1="185" y1="92" x2="185" y2="156" stroke="#cfd5dd" stroke-width="6"/>
+        <rect x="140" y="156" width="90" height="16" fill="#9aa2ad" stroke="#111" stroke-width="2"/>
+        <rect x="145" y="172" width="80" height="10" fill="#e06d53" stroke="#111" stroke-width="1.5"/>
+
+        <!-- Размерные линии -->
+        <g stroke="#33373d" stroke-width="1.5" fill="none">
+          <line x1="70" y1="340" x2="470" y2="340"/>
+          <line x1="70" y1="334" x2="70" y2="346"/>
+          <line x1="470" y1="334" x2="470" y2="346"/>
+          <line x1="490" y1="120" x2="490" y2="300"/>
+          <line x1="484" y1="120" x2="496" y2="120"/>
+          <line x1="484" y1="300" x2="496" y2="300"/>
+        </g>
+        <text x="270" y="355" text-anchor="middle" font-size="13" font-weight="700" fill="#222">180 мм (проектно)</text>
+        <text x="510" y="215" font-size="13" font-weight="700" fill="#222" transform="rotate(90 510 215)">90 мм</text>
+      </svg>
+    </div>
+  </div>
+
+  <div class="footer">
+    <span>ClampFix · Схема установки на верстаке. Проектные размеры</span>
+    <span>13</span>
+  </div>
+</section>
+
+<!-- ================= СЛАЙД 14 ================= -->
+<section class="slide">
+  <div class="slide-header">
+    <h1>Материалы, технологии и изготовление макета</h1>
+    <div class="subtitle">План перехода к следующему этапу олимпиады</div>
+  </div>
+
+  <div class="content">
+    <div class="col">
+      <div class="box-dark" style="height:100%; line-height:1.65;">
+        <span class="box-title">Материалы макета</span>
+        • Основание, ложемент, стойки: фанера 10 мм / оргстекло 8 мм / PETG<br>
+        • Рычаг: фанера 10 мм или алюминиевая полоса 4 мм<br>
+        • Оси и крепёж: стандартные М6 / М8<br>
+        • Пружина: готовая растяжения<br>
+        • Накладка: резина / силикон 3–5 мм<br>
+        • Втулки: ПВХ, капролон или подшипник 608
+      </div>
+    </div>
+
+    <div class="col">
+      <div class="box-light" style="height:100%; line-height:1.65;">
+        <span class="box-title">Технологии изготовления</span>
+        <b>1.</b> 3D-модель и сборочный чертёж в КОМПАС-3D.<br>
+        <b>2.</b> Лазерная резка фанеры / оргстекла (или лобзик + сверление).<br>
+        <b>3.</b> 3D-печать эксцентрика и втулок.<br>
+        <b>4.</b> Сборка на болтах без сварки.<br>
+        <b>5.</b> Проверка времени цикла, усилия и точности базирования.
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <span>ClampFix · Доступное оборудование: мастерская, дрель, лобзик, 3D-принтер, КОМПАС-3D</span>
+    <span>14</span>
+  </div>
+</section>
+
+<!-- ================= СЛАЙД 15 ================= -->
+<section class="slide">
+  <div class="slide-header">
+    <h1>Ожидаемый эффект</h1>
+    <div class="subtitle">Расчётные показатели после внедрения на пилотном участке</div>
+  </div>
+
+  <div class="content">
+    <div class="col col-wide">
+      <table>
+        <tr>
+          <th>Показатель</th>
+          <th>До оптимизации</th>
+          <th>После внедрения</th>
+        </tr>
+        <tr><td>Время цикла (полное)</td><td>~45 с</td><td>18–20 с</td></tr>
+        <tr><td>Время на установку и фиксацию</td><td>~28 с</td><td>5–6 с</td></tr>
+        <tr><td>Усилие оператора</td><td>~40 Н (две руки)</td><td>≤15 Н (одна рука)</td></tr>
+        <tr><td>Брак из-за перекоса</td><td>~5%</td><td>≤1%</td></tr>
+        <tr><td>Повторений за смену</td><td>240</td><td>240</td></tr>
+        <tr class="highlight"><td>Экономия времени за смену</td><td>—</td><td>~1,7 часа</td></tr>
+      </table>
+    </div>
+
+    <div class="col">
+      <div class="box-dark" style="height:100%; display:flex; flex-direction:column; justify-content:center;">
+        <span class="box-title">Критерии проверки</span>
+        • Секундомер: медиана и P90 цикла<br><br>
+        • Оценка усилия на рукоятке<br><br>
+        • Учёт брака по ОТК<br><br>
+        • Опрос оператора об утомляемости
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <span>ClampFix</span>
+    <span>15</span>
+  </div>
+</section>
+
+<!-- ================= СЛАЙД 16 ================= -->
+<section class="slide">
+  <div class="slide-header">
+    <h1>Ограничения производства и безопасность</h1>
+    <div class="subtitle">Требования к эксплуатации на участке</div>
+  </div>
+
+  <div class="content">
+    <div class="col">
+      <div class="box-light" style="height:100%; line-height:1.65;">
+        <span class="box-title">Производственные ограничения</span>
+        • Материалы не искрят, стойки к клею, спирту и маслам<br>
+        • Габариты не более 250×200×150 мм<br>
+        • Температура +15…+35 °C, влажность до 75%<br>
+        • Без пневмосети и электричества (автономность)<br>
+        • Не перекрывать проходы и аварийные кнопки
+      </div>
+    </div>
+
+    <div class="col">
+      <div class="box-dark" style="height:100%; line-height:1.65;">
+        <span class="box-title">Безопасность</span>
+        • Закрытая зона рычага и эксцентрика<br>
+        • Скруглённые кромки деталей<br>
+        • Исключение защемления пальцев<br>
+        • Устойчивое крепление к верстаку<br>
+        • Свободная зона обслуживания
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <span>ClampFix</span>
+    <span>16</span>
+  </div>
+</section>
+
+<!-- ================= СЛАЙД 17 ================= -->
+<section class="slide">
+  <div class="slide-header">
+    <h1>Выводы и следующий этап</h1>
+    <div class="subtitle">Итоги проектной части и план изготовления макета</div>
+  </div>
+
+  <div class="content">
+    <div class="col">
+      <div class="box-dark" style="height:100%; line-height:1.6;">
+        <span class="box-title">Основная проблема</span>
+        Ручное удержание заготовки двумя руками занимает много времени, утомляет кисти и приводит к перекосу детали.
+      </div>
+    </div>
+    <div class="col">
+      <div class="box-mid" style="height:100%; line-height:1.6;">
+        <span class="box-title">Предложенное решение</span>
+        Настольный кондуктор ClampFix с двумя жёсткими упорами и самотормозящим рычажно-эксцентриковым прижимом.
+      </div>
+    </div>
+    <div class="col">
+      <div class="box-light" style="height:100%; line-height:1.6;">
+        <span class="box-title">Следующий этап</span>
+        1. Изготовить макет из доступных материалов.<br>
+        2. Провести замеры на пилотной партии.<br>
+        3. Подтвердить время цикла, усилие и брак.<br>
+        4. Оформить 3D-модель и чертежи в КОМПАС-3D.
+      </div>
+    </div>
+  </div>
+
+  <div class="big-statement">
+    Эффективность решения проверяется по секундомеру, усилию на рукоятке и доле брака по ОТК
+  </div>
+
+  <div class="footer">
+    <span>ClampFix</span>
+    <span>17</span>
+  </div>
+</section>
+
+<!-- Панель управления -->
+<div class="ui-bar">
+  <button onclick="prevSlide()">← Назад</button>
+  <span class="counter" id="counter">1 / 17</span>
+  <button onclick="nextSlide()">Вперёд →</button>
+  <button onclick="window.print()">Печать / PDF</button>
+</div>
+
+<script>
+  const slides = document.querySelectorAll('.slide');
+  let current = 0;
+
+  function showSlide(index) {
+    slides.forEach((s, i) => s.classList.toggle('active', i === index));
+    document.getElementById('counter').textContent = (index + 1) + ' / ' + slides.length;
+    current = index;
+  }
+
+  function nextSlide() {
+    if (current < slides.length - 1) showSlide(current + 1);
+  }
+
+  function prevSlide() {
+    if (current > 0) showSlide(current - 1);
+  }
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') {
+      e.preventDefault();
+      nextSlide();
+    }
+    if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+      e.preventDefault();
+      prevSlide();
+    }
+  });
+</script>
+
+</body>
+</html>
